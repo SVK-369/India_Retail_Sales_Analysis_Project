@@ -134,3 +134,25 @@ End-to-end *India Retail Sales Analysis* capstone project using *Excel, **SQL, *
 * *Regional Trade-Offs:* *East* leads total sales (*₹15.72M) and profit (₹1.79M) at a *~11.41%* margin, whereas **South* posts the highest order count (*452 orders) and quantity (1,865) with a *~9.94%** margin—pointing to opportunities to improve basket margin or discount discipline in South.
 * *City Concentration:* Top cities like *Jaipur, **Mumbai, **Ahmedabad, **Kolkata, **Hyderabad, and **Bhubaneswar* contribute strong top-line sales with profit margins ranging from *~9.37% to ~11.58%*.
 *
+
+# India_Retail_Sales_Analysis_Project
+
+End-to-end *India Retail Sales Analysis* capstone project using *Excel, **SQL, **Python, and **Power BI* to analyze revenue, profit margins, order trends, and top cities/categories.
+
+---
+
+## Business Problem Questions & Key Insights
+
+### Core Business Questions
+1. *Overall Performance:* What are total sales, total profit, order count, average order quantity, and profit margin across the dataset?
+2. *Category & Sub-Category Mix:* Which categories (Electronics, Furniture, Clothing, Office Supplies, Grocery) and sub-categories drive revenue versus profit margin?
+3. *Regional & City Performance:* Which regions (East, South, West, North) and top cities (Jaipur, Mumbai, Ahmedabad, Kolkata, Hyderabad, Bhubaneswar, etc.) generate the highest sales and best margins?
+4. *Time Trends (Year & Month):* How do sales and profit trend across months and years (2024 and 2025), and where are peak or dip periods?
+5. *Pricing, Discounts & Fulfillment:* How do Discount, Quantity, Customer Segment, and Ship Mode impact profitability?
+
+### Key Insights from the Project
+* *High-Ticket Volume Engine:* *Electronics* dominates both revenue and profit by a wide margin compared to Furniture, Clothing, Office Supplies, and Grocery.
+* *Strong Overall Margin (~10.5%):* Generating roughly *₹60.77M* (₹60,771,605) in sales and *₹6.38M* (₹6,377,796.75) in profit across *1,710–1,711 orders* indicates strong average order values.
+* *Regional Trade-Offs:* *East* leads total sales (*₹15.72M) and profit (₹1.79M) at a *~11.41%* margin, whereas **South* posts the highest order count (*452 orders) and quantity (1,865) with a *~9.94%** margin—pointing to opportunities to improve basket margin or discount discipline in South.
+* *City Concentration:* Top cities like *Jaipur, **Mumbai, **Ahmedabad, **Kolkata, **Hyderabad, and **Bhubaneswar* contribute strong top-line sales with profit margins ranging from *~9.37% to ~11.58%*.
+*

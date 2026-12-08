@@ -172,12 +172,15 @@ VAR CurrentSales = [Total Sales]
 VAR PriorSales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Dim_Date[Date]))
 RETURN DIVIDE(CurrentSales - PriorSales, PriorSales)
 
-
-
 ## Project Summary & Next Steps
 
-This project brings together *Excel, **SQL, **Python, and **Power BI* on retail_sales_raw.csv to turn raw Indian retail transactions into clear revenue, profit, margin, regional, city, and category insights.
+This project brings together Excel, SQL, Python, and Power BI on retail_sales_raw.csv to turn raw Indian retail transactions into clear revenue, profit, margin, regional, city, and category insights.
 
-* *Tools Covered:* Excel (cleaning, pivot/slicer dashboard), SQL (staging/fact table, date/string cleanup, summary views & rollups), Python (pandas & matplotlib category analysis), and Power BI (Power Query cleaning, star schema modeling, DAX measures & interactive reporting).
-* *Future Enhancements:* Add automated data-validation checks for raw numeric/date anomalies, expand city/discount deep-dives, and publish final Power BI visuals alongside the project files.
+- *Tools Covered:* Excel (cleaning, pivot/slicer dashboard), SQL (staging/fact table, date/string cleanup, summary views & rollups), Python (pandas & matplotlib category analysis), and Power BI (Power Query cleaning, star schema modeling, DAX measures & interactive reporting).
+- *Future Enhancements:* Add automated data-validation checks for raw numeric/date anomalies, expand city/discount deep-dives, and publish final Power BI visuals alongside the project files.
+-
+
+
+
+
 

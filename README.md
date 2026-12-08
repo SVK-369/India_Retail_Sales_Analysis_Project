@@ -30,17 +30,17 @@ Business Problem Questions & Key Insights
 ​Quick Polish Tip: Fix minor label typos (e.g., "Toatl Sales" → "Total Sales") and align chart axis number formatting so every visual reads cleanly at a glance.
 
 
-##02. SQL: Importing CSV/XLSX, Cleaning & Query Views
-###Importing CSV / XLSX into SQL
+## 02. SQL: Importing CSV/XLSX, Cleaning & Query Views
+### Importing CSV / XLSX into SQL
 * **From .xlsx to .csv: Export or save your cleaned Excel sheet as CSV UTF-8 (Comma delimited) (.csv) first—SQL import wizards and LOAD DATA work most reliably with CSVs.
 * **Create Table & Import:
 1. Define a staging/fact table (fact_sales or retail_sales_raw) with appropriate types (VARCHAR for IDs/text, DATE for Order_Date, INT for Quantity, DECIMAL(12,2) for monetary values).
 2. Import via your SQL client's Table Data Import Wizard (e.g., MySQL Workbench) or LOAD DATA LOCAL INFILE / COPY, ensuring Order_Date is parsed into a real DATE column rather than text or a serial number.
-###Cleaning & Transforming in SQL
+### Cleaning & Transforming in SQL
 * **Deduplicate & Filter Nulls: Identify duplicate Order ID + product combinations using ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...) and filter out NULL keys or invalid quantities.
 * **Standardize Strings & Dates: Use TRIM(), UPPER()/INITCAP() consistency, and extract order_year, order_month, order_day, and order_year_month (DATE_FORMAT(Order_Date, '%Y-%m')).  
 * **Build Reusable Views: Create clean analytical views—such as vw_kpi_summary, vw_monthly_trend, and vw_region_summary—so reporting queries stay fast and consistent.  
-###Explaining Your SQL Dashboard / Summary Outputs
+### Explaining Your SQL Dashboard / Summary Outputs
 Your SQL queries already act as a structured backend reporting layer:  
 * **KPI Summary (vw_kpi_summary): Aggregates total_orders (1710), total_sales (60771605), total_profit (6377796.75), and profit_margin_pct (10.49%).  
 * **Category × Region Breakdown: Groups by Category and Region (SUM(Quantity), ROUND(SUM(Sales), 2), ROUND(SUM(Profit), 2)) to show Electronics leading every region, followed by Furniture and Clothing.  

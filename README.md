@@ -228,6 +228,19 @@ RETURN DIVIDE(CurrentSales - PriorSales, PriorSales)
 * *Table & Import:* Created structured tables (fact_sales / staging table) with proper DATE, INT, and DECIMAL data types, then imported the CSV data.
 * *Data Quality & Time Fields:* Filtered out invalid/null records, checked duplicates, and extracted order_year, order_month, order_day, and order_year_month.
 
+## 02. SQL: Importing CSV/XLSX, Cleaning & Views
+
+### Importing & Cleaning Workflow
+
+* *CSV Preparation:* Exported cleaned data from Excel to .csv (UTF-8) for smooth SQL import.
+* *Table & Import:* Created structured tables (fact_sales / staging table) with proper DATE, INT, and DECIMAL data types, then imported the CSV data.
+* *Data Quality & Time Fields:* Filtered out invalid/null records, checked duplicates, and extracted order_year, order_month, order_day, and order_year_month.
+
+### Summary Queries & Views
+
+* *KPI & Trend Views:* Built reusable views/queries (vw_kpi_summary, vw_monthly_trend, vw_region_summary) returning ~1,710 orders, ₹60,771,605 total sales, ₹6,377,796.75 total profit, and ~10.49% profit margin.
+* *Breakdowns:* Aggregated performance by Category, Region, City, and time periods (GROUP BY, ROUND(SUM(...), 2), UNION ALL executive rollups).
+*
 ### Summary Queries & Views
 
 * *KPI & Trend Views:* Built reusable views/queries (vw_kpi_summary, vw_monthly_trend, vw_region_summary) returning ~1,710 orders, ₹60,771,605 total sales, ₹6,377,796.75 total profit, and ~10.49% profit margin.

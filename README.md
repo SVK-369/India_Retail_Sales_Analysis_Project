@@ -156,3 +156,47 @@ End-to-end *India Retail Sales Analysis* capstone project using *Excel, **SQL, *
 * *Regional Trade-Offs:* *East* leads total sales (*₹15.72M) and profit (₹1.79M) at a *~11.41%* margin, whereas **South* posts the highest order count (*452 orders) and quantity (1,865) with a *~9.94%** margin—pointing to opportunities to improve basket margin or discount discipline in South.
 * *City Concentration:* Top cities like *Jaipur, **Mumbai, **Ahmedabad, **Kolkata, **Hyderabad, and **Bhubaneswar* contribute strong top-line sales with profit margins ranging from *~9.37% to ~11.58%*.
 *
+
+## 03. Python: Importing CSV from Excel, Cleaning & Charts
+
+### Importing CSV & Cleaning Workflow
+
+* *Import from Excel CSV:* Loaded retail_sales_raw.csv using pandas.read_csv() after exporting cleaned data from Excel.
+* *Data Cleaning:* Stripped leading/trailing column spaces, parsed Order Date into datetime, removed duplicate rows, coerced numeric fields (Quantity, Unit Price, Discount, Sales, Profit), and derived order_year, order_month, and profit_margin_pct.
+
+### Charts & Visual Analysis
+
+* *Category Comparison:* Aggregated net sales and profit by Category and plotted a grouped bar chart (Net Sales and Profit by Category) using matplotlib.
+* *Key Takeaway:* *Electronics* leads by a wide margin over Furniture, Clothing, Office Supplies, and Grocery, making visual labels or a secondary view helpful for inspecting smaller categories.
+
+---
+
+## 04. Power BI: Import, Cleaning, Schema & DAX
+
+### Import & Power Query Cleaning
+
+* *Load & Transform:* Connected retail_sales_raw.csv via *Get Data > Text/CSV* and opened *Power Query* (Transform Data).
+* *Cleaning Steps:* Promoted headers, assigned proper data types (Date, Whole Number, Decimal Number, Text), trimmed whitespace, handled nulls/errors, and removed duplicates before clicking *Close & Apply*.
+
+### Star Schema & Relationships
+
+* *Fact Table (Fact_Sales):* Holds transactional metrics (Quantity, Unit Price, Discount, Sales, Profit) and keys (Order ID, Order Date, Region, City, Customer Segment, Category, Sub-Category, Ship Mode).
+* *Dimension Tables (Dim_Date, Dim_Product, Dim_Geography):* Separate lookup/date tables connected to Fact_Sales via **One-to-Many (1:*)* relationships with **Single* cross-filter direction.
+
+### Key DAX Measures
+
+```dax
+Total Sales = SUM(Fact_Sales[Sales])
+
+Total Profit = SUM(Fact_Sales[Profit])
+
+Total Orders = DISTINCTCOUNT(Fact_Sales[Order ID])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+
+Avg Order Quantity = AVERAGE(Fact_Sales[Quantity])
+
+Sales YoY % =
+VAR CurrentSales = [Total Sales]
+VAR PriorSales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Dim_Date[Date]))
+RETURN DIVIDE(CurrentSales - PriorSales, PriorSales)

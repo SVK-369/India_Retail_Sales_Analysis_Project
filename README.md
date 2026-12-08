@@ -200,3 +200,36 @@ Sales YoY % =
 VAR CurrentSales = [Total Sales]
 VAR PriorSales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Dim_Date[Date]))
 RETURN DIVIDE(CurrentSales - PriorSales, PriorSales)
+
+
+---
+
+## 01. Excel: Raw Data, Cleaning & Dashboard
+
+### Raw Data & Cleaning Process
+
+* *Data Source:* Imported retail_sales_raw.csv (~1,801 lines) using *Data > From Text/CSV* so columns and delimiters load accurately.
+* *Date & Number Cleanup:* Converted Excel serial dates (such as 45292 → 2024-01-01), removed extra spaces with TRIM(), verified numeric types (Quantity, Unit Price, Discount, Sales, Profit), and removed duplicate records.
+* *Structured Table:* Converted the cleaned data into an Excel Table (Ctrl + T) and formatted currency values in ₹.
+
+### Dashboard Overview (India_Retail_Sales-Dashboard)
+
+* *KPI Cards:* Highlights *Total Sales* (₹60,771,605.00), *Total Profit* (₹6,377,796.75), *Total Orders* (1711), *Profit Margin %* (10.50%), and *Avg Order Quantity* (4.03).
+* *Interactive Slicers:* Filter by City, Order month, and Region.
+* *Visuals:* Tracks 2024 and 2025 trends, *Sales by Sub-category, and regional **SUM of Sales vs. SUM of Profit*.
+
+---
+
+## 02. SQL: Importing CSV/XLSX, Cleaning & Views
+
+### Importing & Cleaning Workflow
+
+* *CSV Preparation:* Exported cleaned data from Excel to .csv (UTF-8) for smooth SQL import.
+* *Table & Import:* Created structured tables (fact_sales / staging table) with proper DATE, INT, and DECIMAL data types, then imported the CSV data.
+* *Data Quality & Time Fields:* Filtered out invalid/null records, checked duplicates, and extracted order_year, order_month, order_day, and order_year_month.
+
+### Summary Queries & Views
+
+* *KPI & Trend Views:* Built reusable views/queries (vw_kpi_summary, vw_monthly_trend, vw_region_summary) returning ~1,710 orders, ₹60,771,605 total sales, ₹6,377,796.75 total profit, and ~10.49% profit margin.
+* *Breakdowns:* Aggregated performance by Category, Region, City, and time periods (GROUP BY, ROUND(SUM(...), 2), UNION ALL executive rollups).
+*

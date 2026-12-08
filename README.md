@@ -1,7 +1,7 @@
 # India_Retail_Sales_Analysis_Project
 End-to-end India Retail Sales Analysis capstone project using Excel, SQL, Python, and Power BI to analyze revenue, profit margins, order trends, and top cities/categories.
 
-Business Problem Questions & Key Insights
+## Business Problem Questions & Key Insights
 ​Core Business Questions
 ​1. Overall Performance: What are total sales, total profit, order count, average order quantity, and profit margin across the dataset?
 ​2. Category & Sub-Category Mix: Which categories (Electronics, Furniture, Clothing, Office Supplies, Grocery) and sub-categories drive revenue versus profit margin?

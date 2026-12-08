@@ -189,17 +189,12 @@ RETURN DIVIDE(CurrentSales - PriorSales, PriorSales)
 * *Interactive Slicers:* Filter by City, Order month, and Region.
 * *Visuals:* Tracks 2024 and 2025 trends, *Sales by Sub-category, and regional **SUM of Sales vs. SUM of Profit*.
 
----
-
-## 02. SQL: Importing CSV/XLSX, Cleaning & Views
 
 ### Importing & Cleaning Workflow
 
 * *CSV Preparation:* Exported cleaned data from Excel to .csv (UTF-8) for smooth SQL import.
 * *Table & Import:* Created structured tables (fact_sales / staging table) with proper DATE, INT, and DECIMAL data types, then imported the CSV data.
 * *Data Quality & Time Fields:* Filtered out invalid/null records, checked duplicates, and extracted order_year, order_month, order_day, and order_year_month.
-
-## 02. SQL: Importing CSV/XLSX, Cleaning & Views
 
 ### Importing & Cleaning Workflow
 
@@ -209,19 +204,19 @@ RETURN DIVIDE(CurrentSales - PriorSales, PriorSales)
 
 ### Summary Queries & Views
 
-* *KPI & Trend Views:* Built reusable views/queries (vw_kpi_summary, vw_monthly_trend, vw_region_summary) returning ~1,710 orders, ₹60,771,605 total sales, ₹6,377,796.75 total profit, and ~10.49% profit margin.
-* *Breakdowns:* Aggregated performance by Category, Region, City, and time periods (GROUP BY, ROUND(SUM(...), 2), UNION ALL executive rollups).
+* KPI & Trend Views:* Built reusable views/queries (vw_kpi_summary, vw_monthly_trend, vw_region_summary) returning ~1,710 orders, ₹60,771,605 total sales, ₹6,377,796.75 total profit, and ~10.49% profit margin.
+* Breakdowns:* Aggregated performance by Category, Region, City, and time periods (GROUP BY, ROUND(SUM(...), 2), UNION ALL executive rollups).
 *
 ### Summary Queries & Views
 
-* *KPI & Trend Views:* Built reusable views/queries (vw_kpi_summary, vw_monthly_trend, vw_region_summary) returning ~1,710 orders, ₹60,771,605 total sales, ₹6,377,796.75 total profit, and ~10.49% profit margin.
+* KPI & Trend Views:* Built reusable views/queries (vw_kpi_summary, vw_monthly_trend, vw_region_summary) returning ~1,710 orders, ₹60,771,605 total sales, ₹6,377,796.75 total profit, and ~10.49% profit margin.
 * *Breakdowns:* Aggregated performance by Category, Region, City, and time periods (GROUP BY, ROUND(SUM(...), 2), UNION ALL executive rollups).
-*
+
 
 ## Project Summary & Next Steps
 
 This project brings together *Excel, **SQL, **Python, and **Power BI* on retail_sales_raw.csv to turn raw Indian retail transactions into clear revenue, profit, margin, regional, city, and category insights.
 
-* *Tools Covered:* Excel (cleaning, pivot/slicer dashboard), SQL (staging/fact table, date/string cleanup, summary views & rollups), Python (pandas & matplotlib category analysis), and Power BI (Power Query cleaning, star schema modeling, DAX measures & interactive reporting).
-* *Future Enhancements:* Add automated data-validation checks for raw numeric/date anomalies, expand city/discount deep-dives, and publish final Power BI visuals alongside the project files.
-*
+* Tools Covered:* Excel (cleaning, pivot/slicer dashboard), SQL (staging/fact table, date/string cleanup, summary views & rollups), Python (pandas & matplotlib category analysis), and Power BI (Power Query cleaning, star schema modeling, DAX measures & interactive reporting).
+* Future Enhancements:* Add automated data-validation checks for raw numeric/date anomalies, expand city/discount deep-dives, and publish final Power BI visuals alongside the project files.
+
